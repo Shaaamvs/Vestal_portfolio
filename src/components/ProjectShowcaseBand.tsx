@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState, type PointerEvent } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import { ArrowUpRight, FileText } from 'lucide-react';
+import { ArrowUpRight } from 'lucide-react';
 import type { Project } from '../data/projects';
 import { WebsiteMockup, MobileMockup } from './WebsiteMockup';
 import { HighlightedText } from './HighlightedText';
@@ -12,14 +12,12 @@ interface ProjectShowcaseBandProps {
   project: Project;
   reversed?: boolean;
   tintBg?: boolean;
-  onViewCaseStudy: (project: Project) => void;
 }
 
 export function ProjectShowcaseBand({
   project,
   reversed = false,
   tintBg = false,
-  onViewCaseStudy,
 }: ProjectShowcaseBandProps) {
   const bandRef = useRef<HTMLElement>(null);
   const desktopRef = useRef<HTMLDivElement>(null);
@@ -186,15 +184,6 @@ export function ProjectShowcaseBand({
                 Visit Website
                 <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
               </a>
-
-              <button
-                type="button"
-                onClick={() => onViewCaseStudy(project)}
-                className="inline-flex min-h-[46px] items-center justify-center gap-2 rounded-md border border-[#1E3A8A]/25 bg-white px-5 py-2.5 text-sm font-semibold text-[#1E3A8A] transition-colors hover:border-[#0F52BA] hover:bg-[#F4F7FB] whitespace-nowrap"
-              >
-                <FileText className="h-4 w-4" aria-hidden="true" />
-                View Case Study
-              </button>
             </div>
           </div>
 

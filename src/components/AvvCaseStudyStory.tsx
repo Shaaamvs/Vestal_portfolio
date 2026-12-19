@@ -6,7 +6,6 @@ import {
   BarChart3,
   Bot,
   Check,
-  FileText,
   Globe,
   MapPin,
   Search,
@@ -20,13 +19,9 @@ const CHAPTER_ICONS = [Globe, Search, MapPin, BarChart3, Bot];
 
 interface AvvCaseStudyStoryProps {
   project: Project;
-  onViewCaseStudy: (project: Project) => void;
 }
 
-export function AvvCaseStudyStory({
-  project,
-  onViewCaseStudy,
-}: AvvCaseStudyStoryProps) {
+export function AvvCaseStudyStory({ project }: AvvCaseStudyStoryProps) {
   const sectionRef = useRef<HTMLElement>(null);
   const [activeCode, setActiveCode] = useState<string>('A');
 
@@ -82,13 +77,6 @@ export function AvvCaseStudyStory({
     return () => ctx.revert();
   }, []);
 
-  const activeIndex = Math.max(
-    0,
-    AVV_STORY_CHAPTERS.findIndex((c) => c.code === activeCode)
-  );
-  const activeChapter = AVV_STORY_CHAPTERS[activeIndex];
-  const progress = (activeIndex + 1) / AVV_STORY_CHAPTERS.length;
-
   return (
     <article
       ref={sectionRef}
@@ -112,14 +100,6 @@ export function AvvCaseStudyStory({
           </div>
 
           <div className="avv-header-item flex flex-wrap items-center gap-3 shrink-0">
-            <button
-              type="button"
-              onClick={() => onViewCaseStudy(project)}
-              className="inline-flex min-h-[46px] items-center justify-center gap-2 rounded-md border border-[#1E3A8A]/25 bg-white px-5 py-2.5 text-sm font-semibold text-[#1E3A8A] transition-colors hover:border-[#0F52BA] hover:bg-[#F4F7FB] whitespace-nowrap"
-            >
-              <FileText className="h-4 w-4" aria-hidden="true" />
-              View Case Study
-            </button>
             <a
               href={project.url}
               target="_blank"
@@ -150,45 +130,6 @@ export function AvvCaseStudyStory({
               </div>
               <div className="relative z-20 mx-auto -mt-10 w-[160px] sm:absolute sm:bottom-0 sm:right-0 sm:mx-0 sm:mt-0 sm:w-[168px]">
                 <MobileMockup project={project} />
-              </div>
-            </div>
-
-            {/* Live Active Chapter Indicator Bar */}
-            <div className="mt-4 rounded-xl border border-[#DDE5F0] bg-[#F4F7FB] p-5">
-              <div className="flex items-center justify-between gap-4">
-                <p className="text-xs font-semibold uppercase tracking-[0.12em] text-[#0F52BA]">
-                  Active Chapter — {activeChapter.code}. {activeChapter.title}
-                </p>
-                <span className="text-xs font-bold tabular-nums text-[#1E3A8A]">
-                  {activeIndex + 1} / {AVV_STORY_CHAPTERS.length}
-                </span>
-              </div>
-
-              <div className="mt-3 h-1 w-full overflow-hidden rounded-full bg-[#0F52BA]/15">
-                <div
-                  className="h-full origin-left bg-[#0F52BA] transition-transform duration-300 ease-out"
-                  style={{ transform: `scaleX(${progress})` }}
-                />
-              </div>
-
-              <div className="mt-4 flex flex-wrap gap-1.5">
-                {AVV_STORY_CHAPTERS.map((ch) => {
-                  const active = ch.code === activeCode;
-                  return (
-                    <a
-                      key={ch.code}
-                      href={`#avv-chapter-${ch.code}`}
-                      className={`inline-flex items-center gap-1.5 rounded px-2.5 py-1 text-xs font-semibold transition-colors ${
-                        active
-                          ? 'bg-[#0F52BA] text-white'
-                          : 'bg-white text-[#36454F] hover:text-[#0F52BA]'
-                      }`}
-                    >
-                      <span>{ch.code}</span>
-                      <span className="hidden sm:inline">{ch.title}</span>
-                    </a>
-                  );
-                })}
               </div>
             </div>
           </div>

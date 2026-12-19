@@ -3,14 +3,11 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef } from 'react';
 import Lenis from 'lenis';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import {
-  FEATURED_PROJECTS,
-  type Project,
-} from './data/projects';
+import { FEATURED_PROJECTS } from './data/projects';
 import { Navbar } from './components/Navbar';
 import { ProjectRail } from './components/ProjectRail';
 import { HeroSection } from './components/HeroSection';
@@ -19,14 +16,10 @@ import { ServicesSection } from './components/ServicesSection';
 import { AvvCaseStudyStory } from './components/AvvCaseStudyStory';
 import { ProjectShowcaseBand } from './components/ProjectShowcaseBand';
 import { FinalContactSection } from './components/FinalContactSection';
-import { CaseStudyDrawer } from './components/CaseStudyDrawer';
 
 gsap.registerPlugin(ScrollTrigger);
 
 export default function App() {
-  const [selectedProjectId, setSelectedProjectId] = useState<string | null>(
-    null
-  );
   const lenisRef = useRef<Lenis | null>(null);
 
   // Sync Lenis momentum smooth scrolling with GSAP ScrollTrigger
@@ -73,36 +66,8 @@ export default function App() {
     };
   }, []);
 
-  // Pause Lenis scroll while CaseStudyDrawer is open
-  useEffect(() => {
-    if (!lenisRef.current) return;
-    if (selectedProjectId) {
-      lenisRef.current.stop();
-    } else {
-      lenisRef.current.start();
-    }
-  }, [selectedProjectId]);
-
-  const selectedProject =
-    FEATURED_PROJECTS.find((p) => p.id === selectedProjectId) ?? null;
-
   const avvProject = FEATURED_PROJECTS[0];
   const showcaseProjects = FEATURED_PROJECTS.slice(1);
-
-  const handleOpenCaseStudy = (project: Project) => {
-    setSelectedProjectId(project.id);
-  };
-
-  const handleNavigateCaseStudy = (direction: 'prev' | 'next') => {
-    if (!selectedProjectId) return;
-    const idx = FEATURED_PROJECTS.findIndex((p) => p.id === selectedProjectId);
-    const safeIdx = idx === -1 ? 0 : idx;
-    const nextIdx =
-      direction === 'next'
-        ? (safeIdx + 1) % FEATURED_PROJECTS.length
-        : (safeIdx - 1 + FEATURED_PROJECTS.length) % FEATURED_PROJECTS.length;
-    setSelectedProjectId(FEATURED_PROJECTS[nextIdx].id);
-  };
 
   return (
     <div className="min-h-screen bg-white text-[#36454F] flex flex-col">
@@ -138,10 +103,7 @@ export default function App() {
             </div>
           </div>
 
-          <AvvCaseStudyStory
-            project={avvProject}
-            onViewCaseStudy={handleOpenCaseStudy}
-          />
+          <AvvCaseStudyStory project={avvProject} />
 
           {showcaseProjects.map((project, index) => (
             <ProjectShowcaseBand
@@ -149,19 +111,12 @@ export default function App() {
               project={project}
               reversed={index % 2 === 1}
               tintBg={index % 2 === 0}
-              onViewCaseStudy={handleOpenCaseStudy}
             />
           ))}
         </div>
 
         <FinalContactSection />
       </main>
-
-      <CaseStudyDrawer
-        project={selectedProject}
-        onClose={() => setSelectedProjectId(null)}
-        onNavigate={handleNavigateCaseStudy}
-      />
     </div>
   );
 }
