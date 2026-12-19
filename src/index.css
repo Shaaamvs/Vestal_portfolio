@@ -1,0 +1,180 @@
+@import "tailwindcss";
+
+@theme {
+  --color-vestal-blue: #0F52BA;
+  --color-vestal-dark: #1E3A8A;
+  --color-vestal-charcoal: #36454F;
+  --color-vestal-ink: #1A2430;
+  --color-vestal-light: #F4F7FB;
+  --color-vestal-border: #DDE5F0;
+
+  --font-heading: 'Oswald', ui-sans-serif, system-ui, sans-serif;
+  --font-sans: 'Noto Sans', ui-sans-serif, system-ui, sans-serif;
+}
+
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+.lenis.lenis-stopped {
+  overflow: clip;
+}
+
+@layer base {
+  html {
+    background-color: #FFFFFF;
+    color: #36454F;
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  body {
+    background-color: #FFFFFF;
+    color: #36454F;
+    overflow-x: clip;
+  }
+
+  h1, h2, h3, h4, .font-heading {
+    font-family: var(--font-heading);
+    letter-spacing: -0.01em;
+  }
+
+  button:not(:disabled),
+  a[href] {
+    cursor: pointer;
+  }
+}
+
+.text-balance {
+  text-wrap: balance;
+}
+
+/* Masked word-rise container used by GSAP & CSS */
+.word-mask {
+  display: inline-flex;
+  overflow: hidden;
+  padding-bottom: 0.08em;
+  margin-bottom: -0.08em;
+  vertical-align: top;
+}
+
+.word-inner {
+  display: inline-block;
+  will-change: transform;
+}
+
+/* Editorial Vestal Blue keyword emphasis */
+.kw-blue {
+  font-weight: 600;
+  color: #1E3A8A;
+  background-color: rgba(15, 82, 186, 0.08);
+  padding: 0.04em 0.28em;
+  border-radius: 3px;
+}
+
+.kw-light {
+  font-weight: 600;
+  color: #FFFFFF;
+  background-color: rgba(255, 255, 255, 0.16);
+  padding: 0.04em 0.28em;
+  border-radius: 3px;
+}
+
+/* Scroll cue wheel animation */
+@keyframes scrollWheel {
+  0% {
+    opacity: 0;
+    transform: translateY(0);
+  }
+  25% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(13px);
+  }
+}
+
+.animate-scroll-wheel {
+  animation: scrollWheel 1.65s cubic-bezier(0.5, 0, 0.2, 1) infinite;
+}
+
+/* Slide-over Case Study Sheet */
+@keyframes sheetSlideIn {
+  from {
+    transform: translateX(100%);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+
+@keyframes fadeBackdrop {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.animate-sheet-in {
+  animation: sheetSlideIn 380ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-fade-backdrop {
+  animation: fadeBackdrop 260ms ease-out forwards;
+}
+
+/* Subtle architectural grid texture for light contrast bands */
+.vestal-grid-bg {
+  background-color: #F4F7FB;
+  background-image:
+    linear-gradient(to right, rgba(15, 82, 186, 0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(15, 82, 186, 0.05) 1px, transparent 1px);
+  background-size: 56px 56px;
+}
+
+/* Subtle horizontal marquee strip for About → Services transition */
+@keyframes marqueeSlow {
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-marquee-slow {
+  animation: marqueeSlow 32s linear infinite;
+}
+
+.animate-marquee-slow:hover {
+  animation-play-state: paused;
+}
+
+.no-scrollbar {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .animate-scroll-wheel,
+  .animate-marquee-slow,
+  .animate-sheet-in,
+  .animate-fade-backdrop {
+    animation: none !important;
+  }
+}
